@@ -6,3 +6,4 @@ build/
 *.iml
 *.log
 .env
+.claude/settings.local.json

@@ -7,12 +7,17 @@ import qa.interviewapp.framework.driver.AppControl
 import java.io.ByteArrayInputStream
 import java.io.File
 
-/** Screenshot + logcat of a failed test: attached to the Allure report and saved to build/failures/<Class.method>/. */
+/**
+ * Error + screenshot + logcat of a failed test: attached to the Allure report and saved to
+ * build/failures/<Class.method>/ — one folder holds everything about the failure (read by /triage-failure).
+ */
 object FailureEvidence {
 
     fun save(result: ITestResult, logcat: List<String>) {
         val dir = File("build/failures/${result.testClass.realClass.simpleName}.${result.method.methodName}")
         dir.mkdirs()
+
+        File(dir, "error.txt").writeText(result.throwable?.stackTraceToString() ?: "no error recorded")
 
         val logText = logcat.joinToString("\n")
         File(dir, "logcat.txt").writeText(logText)
