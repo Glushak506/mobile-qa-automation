@@ -61,6 +61,7 @@ tasks.test {
     val singleTest = providers.gradleProperty("singleTest").isPresent
     useTestNG {
         if (!singleTest) suites("src/test/resources/suites/$suite.xml")
+        configFailurePolicy = "continue" // a failed session start of one test does not skip the rest
     }
 
     forwardedProperties.forEach { key ->
