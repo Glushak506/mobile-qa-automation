@@ -1,0 +1,22 @@
+[
+  {
+    "name": "App crash / ANR",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?s).*App (crashed|not responding|is not in the foreground).*"
+  },
+  {
+    "name": "Device / Appium session",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?s).*(SessionNotCreated|Could not start a new session|Could not find a connected Android device|ECONNREFUSED).*"
+  },
+  {
+    "name": "Element not found / not in expected state",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": "(?s).*(Element not found|Element should|NoSuchElement).*"
+  },
+  {
+    "name": "Check failed: expected vs actual",
+    "matchedStatuses": ["failed"],
+    "messageRegex": "(?s).*(expected|Expecting|Multiple Failures).*"
+  }
+]

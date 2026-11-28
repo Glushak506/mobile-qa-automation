@@ -9,7 +9,7 @@ import qa.interviewapp.framework.driver.byResourceId
 class MainScreen {
     private val list = element(byResourceId("list_rv"))
 
-    @Step("Wait for the main screen")
+    @Step
     fun waitForMainScreen() {
         list.shouldBe(visible, Timeouts.LAUNCH)
     }

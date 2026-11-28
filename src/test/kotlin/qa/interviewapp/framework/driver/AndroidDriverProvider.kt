@@ -18,6 +18,7 @@ class AndroidDriverProvider : WebDriverProvider {
             .setAppPackage(config.appPackage())
             .setAutoGrantPermissions(true)
             .setNewCommandTimeout(Duration.ofSeconds(120))
+            .setClearDeviceLogsOnStart(true)
             .amend("appium:autoLaunch", false)
         config.deviceUdid()?.takeIf { it.isNotBlank() }?.let { options.setUdid(it) }
         return AndroidDriver(AppiumServer.url(), options)
