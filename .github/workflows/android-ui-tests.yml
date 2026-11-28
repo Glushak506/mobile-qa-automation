@@ -1,0 +1,75 @@
+name: Android UI tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Appium 3 server + UiAutomator2 driver, versions pinned in package.json / package-lock.json.
+      - name: Install Appium
+        run: npm ci
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Fast gate: a compile error fails here, before the emulator boots.
+      - name: Compile tests
+        run: ./gradlew compileTestKotlin
+
+      # Google APIs image = Google Play services on board. Not signed in to Google Play (typical for CI).
+      # Known bugs run first and never fail the job; the main suite is the gate.
+      - name: Run tests on the Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: |
+            ./gradlew test -Psuite=known-bugs -Dmax_retry_count=0 -Dlaunch_budget_ms=20000 || echo "::warning::Known bugs are still open (expected)"
+            ./gradlew test -Dmax_retry_count=1 -Dlaunch_budget_ms=20000
+
+      - name: Build Allure report
+        if: always()
+        run: ./gradlew allureReport
+
+      # Screenshot + logcat of every failed test, the Allure report, Gradle/TestNG reports, Appium server log.
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            build/failures/
+            build/reports/allure-report/
+            build/allure-results/
+            build/reports/tests/
+            build/appium.log
+          if-no-files-found: ignore
