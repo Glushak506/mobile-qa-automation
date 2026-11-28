@@ -3,7 +3,7 @@
 Produced by Claude Code following `.claude/skills/triage-failure/SKILL.md` (the instructions behind `/triage-failure`)
 on the evidence of a local `./gradlew test -Psuite=known-bugs` run, 28 Nov 2026.
 Input per test: `build/failures/<Class.method>/{error.txt, screenshot.png, logcat.txt}`. Output: `ai-triage.md` in the same folder.
-The test results were already final; the triage only explains them.
+The test results were already final; the triage only explains them. (`doubleTapOpensOnePaywall` was later made a manual check: its reproduction is timing-dependent, see BUGS.md.)
 
 ---
 

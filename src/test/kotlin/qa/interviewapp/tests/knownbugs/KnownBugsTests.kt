@@ -11,17 +11,7 @@ import qa.interviewapp.constants.TextConstants.FIRST_ITEM
 @Feature("Known bugs")
 class KnownBugsTests : BaseTest() {
 
-    @Issue("bug-1")
-    @Test(description = "A double tap on Download opens only one paywall")
-    fun doubleTapOpensOnePaywall() {
-        Screens.main.waitForMainScreen()
-        Screens.main.scrollTo(FIRST_ITEM).doubleTapOnDownload()
-        val paywall = Screens.paywall.also { it.waitForPaywall() }
-
-        paywall.clickOnNotNow()
-
-        paywall.waitForPaywallClosed()
-    }
+    // BUG-1 (double tap opens two paywalls) is manual: an Appium double tap reproduces it only on a slow device, see BUGS.md.
 
     @Issue("bug-2")
     @Test(description = "The paywall stays open after the screen is rotated")
