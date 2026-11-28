@@ -1,18 +1,16 @@
 package qa.interviewapp.screens.splash
 
-import com.codeborne.selenide.Condition.visible
-import com.codeborne.selenide.Selenide.element
 import io.qameta.allure.Step
-import qa.interviewapp.framework.driver.byResourceId
+import qa.interviewapp.framework.driver.AppControl
 
+/**
+ * The splash lives 1.5-3 s depending on device speed. Reading its views through the UI tree
+ * (hundreds of ms per lookup on a loaded emulator) can miss it, so the splash is recognised
+ * by the activity in focus, which the system reports at once.
+ */
 class SplashScreen {
-    private val appName = element(byResourceId("splash_app_name"))
+    private val splashActivity = ".SplashActivity"
 
     @Step
-    fun waitForSplash() {
-        appName.shouldBe(visible)
-    }
-
-    @Step
-    fun appNameText(): String = appName.text
+    fun isOnScreen(): Boolean = AppControl.currentActivity() == splashActivity
 }

@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="known-bugs" verbose="1">
+    <test name="android">
+        <packages>
+            <package name="qa.interviewapp.tests.knownbugs"/>
+        </packages>
+    </test>
+</suite>
