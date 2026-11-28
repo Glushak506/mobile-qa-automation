@@ -1,0 +1,6 @@
+# Shell scripts must keep LF (they run on the Linux CI runner); Windows scripts keep CRLF.
+gradlew text eol=lf
+*.sh    text eol=lf
+*.bat   text eol=crlf
+*.apk   binary
+*.jar   binary

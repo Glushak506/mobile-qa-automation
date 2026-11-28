@@ -1,0 +1,12 @@
+{
+  "name": "mobile-qa-automation-tooling",
+  "private": true,
+  "description": "Pinned Appium 3 server + UiAutomator2 driver. The tests are Kotlin (Gradle); this file only provides the Appium server they start.",
+  "devDependencies": {
+    "appium": "^3.9.1",
+    "appium-uiautomator2-driver": "^8.7.3"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

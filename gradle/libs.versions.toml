@@ -1,0 +1,24 @@
+# The single place for library and plugin versions. Build files never hardcode a version.
+
+[versions]
+kotlin = "2.4.21"
+testng = "7.12.0"
+selenide = "7.19.3"        # selenide-appium brings Selenide + Appium java-client 11
+assertj = "3.27.7"
+owner = "1.0.12"
+slf4j = "2.0.20"
+allureJava = "2.35.6"      # Allure Java SDK (TestNG adapter, @Step, attachments)
+allureReport = "2.46.2"    # Allure 2 report generator used by ./gradlew allureReport
+allurePlugin = "4.3.1"
+
+[libraries]
+testng = { module = "org.testng:testng", version.ref = "testng" }
+selenide-appium = { module = "com.codeborne:selenide-appium", version.ref = "selenide" }
+assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+owner = { module = "org.aeonbits.owner:owner", version.ref = "owner" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+allure-testng = { module = "io.qameta.allure:allure-testng", version.ref = "allureJava" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+allure = { id = "io.qameta.allure", version.ref = "allurePlugin" }

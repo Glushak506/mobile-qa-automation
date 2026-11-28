@@ -36,7 +36,7 @@ R7, R8 and R9 were found during exploratory testing before automation; details a
 
 ## 3. What is automated, and what is left for manual testing?
 
-**Automated** (Appium + WebdriverIO, locally and in CI):
+**Automated** (Appium with Kotlin: Selenide + TestNG, locally and in CI):
 - Launch: splash → main screen within the time budget.
 - Main list: first item is shown, scrolling reaches the last item.
 - Paywall: opens from the first and the last item; content (title, message, 4 buttons); *Not now*; each of *Subscribe / Purchase / Restore*; background → foreground.

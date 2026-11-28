@@ -1,4 +1,9 @@
 node_modules/
 artifacts/
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
 *.log
 .env
