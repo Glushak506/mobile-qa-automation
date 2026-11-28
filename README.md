@@ -103,6 +103,7 @@ src/test/resources/ general.properties, suites/*.xml (TestNG), allure/categories
 |---|---|---|
 | splash check failed 1 in 3 | the app was auto-started during session creation (slow), the 1.5–3 s splash was already gone | `autoLaunch=false` + start the app right before the test |
 | splash still missed on a loaded emulator | a UI-tree lookup takes hundreds of ms; the splash lives ~1.5 s | the splash is recognised by the activity in focus (`.SplashActivity`), reported by the system at once; its text stays a manual check |
+| CI on `main`: splash check saw the launcher, both attempts | `activateApp` returns before the app is shown; the check was an instant read 94 ms later, during a cold start | the test first waits for the launch (`AppControl.waitForAppInForeground()`), then checks which screen is in front; an app with no splash still fails. Found with `/triage-failure` on the CI artifact |
 | a crash of one test showed up in the next | the session returned the whole device log buffer | `clearDeviceLogsOnStart` → per-test logcat |
 | a slow launch skipped a whole class, no evidence | the precondition wait was in `@BeforeMethod` (a config failure, outside the listener) | the gate is the first line of each test; `configFailurePolicy=continue` |
 | toast never "found" | the toast node goes stale at once, `exist` calls `isDisplayed()` | read through one Selenide condition (`shouldHave(exactText)`) that finds it again on every poll |
