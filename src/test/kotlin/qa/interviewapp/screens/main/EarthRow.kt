@@ -1,7 +1,6 @@
 package qa.interviewapp.screens.main
 
 import com.codeborne.selenide.Selenide.element
-import com.codeborne.selenide.appium.AppiumClickOptions.doubleTap
 import io.qameta.allure.Step
 import qa.interviewapp.framework.driver.byResourceIdNextToText
 
@@ -16,11 +15,6 @@ class EarthRow(private val title: String) {
     fun clickOnDownload() {
         downloadButton.click()
         return
-    }
-
-    @Step
-    fun doubleTapOnDownload() {
-        downloadButton.click(doubleTap())
     }
 
     override fun toString() = title

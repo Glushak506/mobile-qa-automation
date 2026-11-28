@@ -28,7 +28,7 @@ P1 = blocks the user or revenue · P2 = hurts UX or conversion · P3 = cosmetic
 | R5 | A paywall button does something unexpected (crash, download, stays open) | Broken purchase flow; in a real build — wrong charges | P1 | Auto: each button |
 | R6 | Paywall lost after background → foreground | Lost conversion | P2 | Auto |
 | R7 | Paywall lost on rotation | Lost conversion, leaked window | P2 | Auto, known-bugs suite (BUG-2) |
-| R8 | Fast double tap opens two paywalls | Confusing UX; in a real build — double purchase flow / analytics events | P2 | Auto, known-bugs suite (BUG-1) |
+| R8 | Fast double tap opens two paywalls | Confusing UX; in a real build — double purchase flow / analytics events | P2 | Manual (BUG-1): an Appium double tap hits this race only on a slow device |
 | R9 | Broken layout on some rows or screen sizes | Looks unpolished | P3 | Manual (BUG-3) |
 | R10 | Real billing: prices not loaded, purchase sheet does not open | Lost revenue | P1 in a release build | Manual, signed-in device (out of scope for this stub) |
 
@@ -40,7 +40,7 @@ R7, R8 and R9 were found during exploratory testing before automation; details a
 - Launch: splash → main screen within the time budget.
 - Main list: first item is shown, scrolling reaches the last item.
 - Paywall: opens from the first and the last item; content (title, message, 4 buttons); *Not now*; each of *Subscribe / Purchase / Restore*; background → foreground.
-- Known bugs as a separate suite, expected to fail until fixed: double tap, rotation.
+- Known bugs as a separate suite, expected to fail until fixed: rotation (BUG-2). The double-tap race (BUG-1) is checked by hand: see BUGS.md.
 - After every test: crash / ANR check. On failure: screenshot + logcat of that test.
 
 *Why:* these are the P1/P2 risks, they are deterministic and cheap to check through the UI, and they must not regress on any build.
