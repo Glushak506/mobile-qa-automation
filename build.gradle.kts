@@ -29,11 +29,23 @@ allure {
     adapter {
         allureJavaVersion.set(libs.versions.allureJava)
         aspectjWeaver.set(true) // makes @Step on screen methods show up as report steps
-        categoriesFile.set(layout.projectDirectory.file("src/test/resources/allure/categories.json"))
         frameworks {
             testng { autoconfigureListeners.set(true) }
         }
     }
+}
+
+// Failure categories (crash/ANR, session, element, check) must sit next to the raw results.
+// Copied explicitly: the plugin's own copyCategories copies nothing in this setup (allure-gradle 4.3.1).
+val copyAllureCategories by tasks.registering(Copy::class) {
+    from("src/test/resources/allure/categories.json")
+    into(layout.buildDirectory.dir("allure-results"))
+}
+
+// ./gradlew allureReport -> build/reports/allure-report/allureReport/index.html (overwrites the previous report)
+tasks.allureReport {
+    dependsOn(copyAllureCategories)
+    clean.set(true)
 }
 
 // Run parameters forwarded from `-D<key>=<value>` into the test JVM (read by RunConfig).
